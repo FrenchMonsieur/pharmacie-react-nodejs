@@ -4,6 +4,7 @@ import Detail from '../pages/Detail.jsx';
 import Medicaments from '../pages/Medicaments.jsx'
 import Connexion from '../pages/Connexion.jsx';
 import Profil from '../pages/Profil.jsx';
+import ChangementMdp from '../pages/Changementmdp.jsx';
 
 function AppRoutes() {
     return (
@@ -13,6 +14,7 @@ function AppRoutes() {
             <Route path="/medicaments/:id" element={<Detail />} />
             <Route path="/connexion" element={<Connexion />} />
             <Route path="/profil" element={<Profil />} />
+            <Route path="/changementmdp" element={<ChangementMdp />} />
         </Routes>
     );
 }

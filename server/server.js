@@ -5,7 +5,7 @@ import MiniSearch from 'minisearch';
 import pool from './db.js';
 import session from 'express-session';
 import bcrypt from "bcrypt";
-import { guard_login, guard_admin, guard_fournisseur, guard_professionnel } from '../middleware/auth.js';
+import { guard_login, guard_premiere_connexion, guard_changement_mpd_refuser, guard_admin, guard_fournisseur, guard_professionnel } from './middleware/auth.js';
 
 const app = express();
 const port = Number(process.env.API_PORT) || 3000;
@@ -77,7 +77,6 @@ app.post('/api/connexion', limiteurConnexion, async (req, res) => {
 
         const utilisateur = resultats[0];
 
-        // bcrypt compare le mot de passe envoyé avec le hash stocké en base
         const motDePasseCorrect = await bcrypt.compare(mot_de_passe, utilisateur.mot_de_passe);
 
         if (!motDePasseCorrect) {
@@ -106,15 +105,65 @@ app.post('/api/connexion', limiteurConnexion, async (req, res) => {
     }
 });
 
+app.post('/api/ChangementMotDePasse', limiteurConnexion, guard_login, guard_changement_mpd_refuser, async (req, res) => {
+    try {
+        // req.body ?? {} pour évite de planter si la requête n'a pas de body JSON.
+        const { ancien_mot_de_passe, mot_de_passe, confirmer_mot_de_passe } = req.body ?? {};
+
+        // on commence par vérifier que les champs sont bien des chaînes de caractères et qu'ils ne sont pas vides
+        if (typeof ancien_mot_de_passe !== 'string' || ancien_mot_de_passe === '') {
+            return res.status(400).json({ erreur: 'Ancien mot de passe invalide.' });
+        }
+
+        if (typeof mot_de_passe !== 'string' || mot_de_passe === '') {
+            return res.status(400).json({ erreur: 'Nouveau mot de passe invalide.' });
+        }
+
+        if (mot_de_passe !== confirmer_mot_de_passe) {
+            return res.status(400).json({ erreur: 'Les mots de passe ne correspondent pas.' });
+        }
+
+        // on fait un SELECT du hash actuel à partir de l’id rangé dans la session.
+        const sql_1 = 'SELECT mot_de_passe FROM utilisateur WHERE id_uti = ? AND actif = 1 AND premiere_connexion = 1';
+        const [utilisateurs] = await pool.execute(sql_1, [req.session.utilisateur.id_uti]);
+
+        if (utilisateurs.length !== 1) {
+            return res.status(401).json({ erreur: 'mot de passe incorrect.' });
+        }
+
+        const ancienMotDePasseCorrect = await bcrypt.compare(ancien_mot_de_passe, utilisateurs[0].mot_de_passe);
+
+        if (!ancienMotDePasseCorrect) {
+            return res.status(401).json({ erreur: 'Ancien mot de passe invalide.' });
+        }
+
+        const nouveauHash = await bcrypt.hash(mot_de_passe, 12);
+
+        // on fait un UPDATE du mot de passe et on met premiere_connexion à 0 pour indiquer que l'utilisateur a changé son mot de passe
+        const sql_2 = 'UPDATE utilisateur SET mot_de_passe = ?, premiere_connexion = 0 WHERE id_uti = ? AND actif = 1 AND premiere_connexion = 1';
+        await pool.execute(sql_2, [nouveauHash, req.session.utilisateur.id_uti]);
+
+        req.session.destroy((err) => {
+            if (err) {
+                return res.status(500).json({ erreur: 'Déconnexion échouée' });
+            }
+            res.clearCookie('connect.sid', { path: '/' });
+            res.json({ message: 'Mot de passe changé avec succès, reconnectez-vous' });
+        });
+
+    } catch (error) {
+        console.error('Erreur lors du changement de mot de passe :', error);
+        return res.status(500).json({ erreur: 'Une erreur interne est survenue.' });
+    }
+});
+
 async function trouverUtilisateurParId(id_uti) {
     const [resultats] = await pool.execute('SELECT id_uti, nom, email, role, adresse, premiere_connexion FROM utilisateur WHERE id_uti = ? AND actif = 1', [id_uti]);
     return resultats.length > 0 ? resultats[0] : null;
 }
 
 // pour ce souvenir de l"utilisateur si il refresh ou autre
-app.get('/api/remember-me', async (req, res) => {
-    guard_login();
-
+app.get('/api/remember-me', guard_login, async (req, res) => {
     try {
         const utilisateur = await trouverUtilisateurParId(req.session.utilisateur.id_uti);
 
@@ -130,10 +179,8 @@ app.get('/api/remember-me', async (req, res) => {
     }
 });
 
-app.get('/api/utilisateur/:id_uti', async (req, res) => {
+app.get('/api/utilisateur/:id_uti', guard_login, guard_premiere_connexion, async (req, res) => {
     const id = req.params.id_uti;
-
-    guard_login();
 
     if (!Number.isInteger(Number(id)) || Number(id) <= 0) {
         return res.status(400).json({ erreur: 'Identifiant invalide.' });
@@ -169,7 +216,8 @@ app.post('/api/deconnexion', async (req, res) => {
     });
 });
 
-app.get('/api/categories', async (req, res) => {
+app.get('/api/categories', guard_login, guard_premiere_connexion, async (req, res) => {
+
     try {
         const [categories] = await pool.execute('SELECT id_cat, nom FROM categorie ORDER BY id_cat');
         return res.json(categories);
@@ -179,7 +227,7 @@ app.get('/api/categories', async (req, res) => {
     }
 });
 
-app.get('/api/medicament', async (req, res) => {
+app.get('/api/medicament', guard_login, guard_premiere_connexion, async (req, res) => {
 
     if (req.query.categorie !== undefined && typeof req.query.categorie !== 'string') {
         return res.status(400).json({ erreur: 'Catégorie invalide.' });
@@ -330,7 +378,8 @@ app.get('/api/medicament', async (req, res) => {
     }
 });
 
-app.get('/api/medicament/:id', async (req, res) => {
+app.get('/api/medicament/:id', guard_login, guard_premiere_connexion, async (req, res) => {
+
     const id = req.params.id;
 
     if (!Number.isInteger(Number(id)) || Number(id) <= 0) {
