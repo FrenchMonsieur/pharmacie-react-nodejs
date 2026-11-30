@@ -2,7 +2,8 @@ import { useState } from "react";
 import { useNavigate } from "react-router";
 import { toast } from "react-toastify";
 
-const Connexion = () => {
+// setUtilisateur est reçu en props depuis App.jsx (en passant par AppRoutes)
+const Connexion = ({ setUtilisateur }) => {
     const [email, setEmail] = useState("");
     const [mot_de_passe, setMotDePasse] = useState("");
     const [erreurs, setErreurs] = useState({});
@@ -47,8 +48,21 @@ const Connexion = () => {
 
             // reponse.ok vaut true si le serveur a répondu avec un code 200 à 299
             if (reponse.ok) {
-                naviguer("/medicaments")
-                toast.success("Connexion réussie !");
+                // on prévient App.jsx qu'un utilisateur vient de se connecter : le Header se met à jour tout de suite
+                setUtilisateur({
+                    id_uti: donnees.id_uti,
+                    role: donnees.role,
+                    premiere_connexion: donnees.premiere_connexion
+                });
+
+                // première connexion : il doit d'abord changer son mot de passe
+                if (donnees.premiere_connexion === 1) {
+                    naviguer("/changementmdp");
+                    toast.info("Veuillez changer votre mot de passe.");
+                } else {
+                    naviguer("/medicaments");
+                    toast.success("Connexion réussie !");
+                }
             } else {
                 toast.error(donnees.erreur || "Échec de la connexion");
             }

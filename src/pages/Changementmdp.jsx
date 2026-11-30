@@ -2,7 +2,8 @@ import { useState } from "react";
 import { useNavigate } from "react-router";
 import { toast } from "react-toastify";
 
-const ChangementMdp = () => {
+// setUtilisateur est reçu en props depuis App.jsx (en passant par AppRoutes)
+const ChangementMdp = ({ setUtilisateur }) => {
     const [ancien_mot_de_passe, setAncienMotDePasse] = useState("");
     const [mot_de_passe, setMotDePasse] = useState("");
     const [confirmer_mot_de_passe, setConfirmerMotDePasse] = useState("");
@@ -52,6 +53,8 @@ const ChangementMdp = () => {
 
             // reponse.ok vaut true si le serveur a répondu avec un code 200 à 299
             if (reponse.ok) {
+                // le serveur vient de détruire la session : plus personne n'est connecté
+                setUtilisateur(null);
                 naviguer("/connexion")
                 toast.success("Mot de passe changé avec succès !");
             } else {

@@ -2,12 +2,19 @@ import { useEffect, useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router';
 import './Header.css';
 
-function Header() {
+// utilisateur et setUtilisateur sont reçus en props depuis App.jsx
+function Header({ utilisateur, setUtilisateur }) {
     const [categories, setCategories] = useState([]);
     const naviguer = useNavigate();
 
     // charge les categories pour le menu
+    // relancé à chaque connexion / déconnexion, car la route demande d'être connecté
     useEffect(() => {
+        if (!utilisateur) {
+            setCategories([]);
+            return;
+        }
+
         async function chargerCategories() {
             try {
                 const reponse = await fetch('http://localhost:3000/api/categories', {
@@ -21,7 +28,7 @@ function Header() {
             }
         }
         chargerCategories();
-    }, []);
+    }, [utilisateur]);
 
     // envoie la recherche au catalogue
     function rechercher(e) {
@@ -38,7 +45,9 @@ function Header() {
                 credentials: 'include'
             });
             if (reponse.ok) {
-                window.location.href = '/connexion';
+                // plus personne n'est connecté
+                setUtilisateur(null);
+                naviguer('/connexion');
             }
         } catch (err) {
             console.error(err);
@@ -76,29 +85,38 @@ function Header() {
                     />
                 </form>
 
-                <Link to="/profil" className="header__lien">
-                    {/* icone compte */}
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                        <circle cx="12" cy="8" r="4" />
-                        <path d="M4 21c0-4 4-6 8-6s8 2 8 6" />
-                    </svg>
-                    Mon compte
-                </Link>
+                {/* liens du compte : seulement si quelqu'un est connecté */}
+                {utilisateur ? (
+                    <>
+                        <Link to="/profil" className="header__lien">
+                            {/* icone compte */}
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                                <circle cx="12" cy="8" r="4" />
+                                <path d="M4 21c0-4 4-6 8-6s8 2 8 6" />
+                            </svg>
+                            Mon compte
+                        </Link>
 
-                <Link to="/panier" className="header__lien header__lien--panier">
-                    {/* icone sac */}
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                        <path d="M5 8h14l-1 13H6L5 8z" />
-                        <path d="M9 8a3 3 0 0 1 6 0" />
-                    </svg>
-                    Panier
-                    {/* compteur, relie au panier plus tard */}
-                    <span className="pastille">0</span>
-                </Link>
+                        <Link to="/panier" className="header__lien header__lien--panier">
+                            {/* icone sac */}
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                                <path d="M5 8h14l-1 13H6L5 8z" />
+                                <path d="M9 8a3 3 0 0 1 6 0" />
+                            </svg>
+                            Panier
+                            {/* compteur, relie au panier plus tard */}
+                            <span className="pastille">0</span>
+                        </Link>
 
-                <button className="header__deconnexion" onClick={deconnecter}>
-                    Déconnexion
-                </button>
+                        <button className="header__deconnexion" onClick={deconnecter}>
+                            Déconnexion
+                        </button>
+                    </>
+                ) : (
+                    <Link to="/connexion" className="header__lien">
+                        Se connecter
+                    </Link>
+                )}
             </div>
 
             {/* menu des categories */}
