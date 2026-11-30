@@ -48,10 +48,8 @@ const ChangementMdp = ({ setUtilisateur }) => {
                 },
                 body: JSON.stringify({ ancien_mot_de_passe, mot_de_passe, confirmer_mot_de_passe }),
             });
-            // avec fetch, il faut lire le JSON de la réponse soi-même
             const donnees = await reponse.json();
 
-            // reponse.ok vaut true si le serveur a répondu avec un code 200 à 299
             if (reponse.ok) {
                 // le serveur vient de détruire la session : plus personne n'est connecté
                 setUtilisateur(null);
@@ -61,7 +59,6 @@ const ChangementMdp = ({ setUtilisateur }) => {
                 toast.error(donnees.erreur || "Échec du changement de mot de passe");
             }
         } catch (erreur) {
-            // fetch n'arrive ici que si le serveur est injoignable
             console.error("Erreur pendant le changement de mot de passe :", erreur);
             toast.error("Une erreur est survenue. Veuillez réessayer plus tard.");
         }

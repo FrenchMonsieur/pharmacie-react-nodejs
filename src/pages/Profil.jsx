@@ -13,7 +13,6 @@ function Profil() {
     useEffect(() => {
         async function chargerProfil() {
             try {
-                // la session (cookie) permet au serveur de savoir quel utilisateur est connecté
                 const reponse = await fetch('http://localhost:3000/api/remember-me', {
                     credentials: 'include'
                 });

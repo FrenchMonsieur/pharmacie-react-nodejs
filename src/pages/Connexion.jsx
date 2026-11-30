@@ -43,10 +43,8 @@ const Connexion = ({ setUtilisateur }) => {
                 },
                 body: JSON.stringify({ email, mot_de_passe }),
             });
-            // avec fetch, il faut lire le JSON de la réponse soi-même
             const donnees = await reponse.json();
 
-            // reponse.ok vaut true si le serveur a répondu avec un code 200 à 299
             if (reponse.ok) {
                 // on prévient App.jsx qu'un utilisateur vient de se connecter : le Header se met à jour tout de suite
                 setUtilisateur({
@@ -67,7 +65,6 @@ const Connexion = ({ setUtilisateur }) => {
                 toast.error(donnees.erreur || "Échec de la connexion");
             }
         } catch (erreur) {
-            // fetch n'arrive ici que si le serveur est injoignable
             console.error("Erreur pendant la connexion :", erreur);
             toast.error("Une erreur est survenue. Veuillez réessayer plus tard.");
         }
