@@ -27,47 +27,6 @@
     border-bottom: 1px solid var(--bordure);
 }
 
-/* logo */
-.logo {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    color: var(--bleu-nuit);
-    text-decoration: none;
-}
-
-.logo__carre {
-    width: 44px;
-    height: 44px;
-    display: grid;
-    place-items: center;
-    border-radius: 10px;
-    background: var(--vert);
-    color: var(--blanc);
-    font-size: 28px;
-    font-weight: 600;
-}
-
-.logo__nom {
-    display: block;
-    font-size: 24px;
-    font-weight: 600;
-    line-height: 1.1;
-}
-
-.logo__nom span {
-    color: var(--vert);
-}
-
-.logo__sous-titre {
-    display: block;
-    font-size: 9px;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--gris-ardoise);
-}
-
 /* recherche */
 .header__recherche {
     flex: 1;
@@ -144,14 +103,19 @@
     padding: 0 64px;
     display: flex;
     align-items: center;
-    gap: 32px;
+    gap: 28px;
     border-bottom: 1px solid var(--bordure);
     font-size: 14px;
+    /* trop de categories : on fait defiler au lieu de couper */
+    overflow-x: auto;
 }
 
 .header__nav a {
     color: var(--bleu-nuit);
     text-decoration: none;
+    /* un nom reste sur une seule ligne */
+    white-space: nowrap;
+    flex-shrink: 0;
 }
 
 .header__nav a:hover {
@@ -159,11 +123,24 @@
 }
 
 .header__nav a.active {
+    color: var(--vert);
+    font-weight: 500;
     text-decoration: underline;
     text-underline-offset: 6px;
 }
 
 .header__nav .header__conseils {
     margin-left: auto;
+    padding-left: 24px;
     color: var(--vert);
+}
+
+/* barre de defilement fine pour le menu */
+.header__nav::-webkit-scrollbar {
+    height: 4px;
+}
+
+.header__nav::-webkit-scrollbar-thumb {
+    background: var(--bordure);
+    border-radius: 999px;
 }

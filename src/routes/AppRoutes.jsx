@@ -1,5 +1,5 @@
 import { Routes, Route, Navigate } from 'react-router';
-import Library from '../pages/Library.jsx';
+import Accueil from '../pages/Accueil.jsx';
 import Detail from '../pages/Detail.jsx';
 import Medicaments from '../pages/Medicaments.jsx'
 import Connexion from '../pages/Connexion.jsx';
@@ -44,7 +44,7 @@ function AppRoutes({ utilisateur, setUtilisateur, chargement }) {
 
     return (
         <Routes>
-            <Route path="/" element={pageProtegee(<Library />)} />
+            <Route path="/" element={pageProtegee(<Accueil />)} />
             <Route path="/medicaments" element={pageProtegee(<Medicaments />)} />
             <Route path="/medicaments/:id" element={pageProtegee(<Detail />)} />
             <Route path="/profil" element={pageProtegee(<Profil />)} />

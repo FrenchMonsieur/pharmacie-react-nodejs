@@ -22,6 +22,10 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
-.pdf
+# cours en pdf (ne pas publier)
+*.pdf
 .env
 .env.example
+
+# captures de test faites par claude
+Claude outputs/

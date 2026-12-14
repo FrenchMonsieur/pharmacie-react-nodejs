@@ -41,3 +41,37 @@ h3 {
 p {
     margin: 0;
 }
+
+/* boutons communs a tout le site */
+.bouton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 48px;
+    padding: 0 22px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.bouton--principal {
+    background: var(--vert);
+    color: var(--blanc);
+}
+
+.bouton--secondaire {
+    background: var(--blanc);
+    border: 1px solid var(--bordure);
+    color: var(--bleu-nuit);
+}
+
+.bouton--blanc {
+    background: var(--blanc);
+    color: var(--bleu-nuit);
+}
+
+.bouton:hover {
+    filter: brightness(0.95);
+}
