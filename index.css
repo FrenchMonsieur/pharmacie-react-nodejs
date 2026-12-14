@@ -1,0 +1,77 @@
+/* couleurs du figma */
+:root {
+    --vert: #0F7A63;
+    --menthe: #E3F2EC;
+    --bleu-nuit: #13293D;
+    --bleu-ciel: #E7F0FB;
+    --blanc-clinique: #F5F8F7;
+    --gris-ardoise: #5B6B78;
+    --blanc: #FFFFFF;
+    --bordure: #E3E8E6;
+
+    --police: 'Inter', sans-serif;
+}
+
+/* page */
+body {
+    margin: 0;
+    background-color: var(--blanc);
+    color: var(--bleu-nuit);
+    font-family: var(--police);
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+/* app en colonne */
+#root {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* titres */
+h1,
+h2,
+h3 {
+    margin: 0;
+    font-weight: 500;
+    color: var(--bleu-nuit);
+}
+
+p {
+    margin: 0;
+}
+
+/* boutons communs a tout le site */
+.bouton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 48px;
+    padding: 0 22px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.bouton--principal {
+    background: var(--vert);
+    color: var(--blanc);
+}
+
+.bouton--secondaire {
+    background: var(--blanc);
+    border: 1px solid var(--bordure);
+    color: var(--bleu-nuit);
+}
+
+.bouton--blanc {
+    background: var(--blanc);
+    color: var(--bleu-nuit);
+}
+
+.bouton:hover {
+    filter: brightness(0.95);
+}
