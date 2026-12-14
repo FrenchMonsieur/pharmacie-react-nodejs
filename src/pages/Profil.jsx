@@ -2,8 +2,6 @@ import { Link } from 'react-router';
 
 import { useEffect, useState } from 'react';
 
-import './Detail.css';
-
 function Profil() {
     const [utilisateur, setUtilisateur] = useState(null);
     const [chargement, setChargement] = useState(true);

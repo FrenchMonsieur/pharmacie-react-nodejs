@@ -1,11 +1,18 @@
 import { useEffect, useState } from 'react';
-import { Link, NavLink, useNavigate } from 'react-router';
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router';
+import Logo from './Logo.jsx';
 import './Header.css';
 
 // utilisateur et setUtilisateur sont reçus en props depuis App.jsx
 function Header({ utilisateur, setUtilisateur }) {
     const [categories, setCategories] = useState([]);
     const naviguer = useNavigate();
+
+    // page et categorie actuelles, pour souligner le bon lien
+    const location = useLocation();
+    const [params] = useSearchParams();
+    const surCatalogue = location.pathname === '/medicaments';
+    const categorieActive = params.get('categorie') ?? '';
 
     // charge les categories pour le menu
     // relancé à chaque connexion / déconnexion, car la route demande d'être connecté
@@ -64,13 +71,7 @@ function Header({ utilisateur, setUtilisateur }) {
 
             {/* logo, recherche, compte, panier */}
             <div className="header__principal">
-                <Link to="/" className="logo">
-                    <span className="logo__carre">+</span>
-                    <span>
-                        <span className="logo__nom">Médi<span>flore</span></span>
-                        <span className="logo__sous-titre">Pharmacie & bien-être</span>
-                    </span>
-                </Link>
+                <Logo />
 
                 <form className="header__recherche" onSubmit={rechercher}>
                     {/* icone loupe */}
@@ -121,9 +122,18 @@ function Header({ utilisateur, setUtilisateur }) {
 
             {/* menu des categories */}
             <nav className="header__nav">
-                <NavLink to="/medicaments" end>Tous les produits</NavLink>
+                <Link
+                    to="/medicaments"
+                    className={surCatalogue && categorieActive === '' ? 'active' : ''}
+                >
+                    Tous les produits
+                </Link>
                 {categories.map((categorie) => (
-                    <Link key={categorie.id_cat} to={`/medicaments?categorie=${categorie.id_cat}`}>
+                    <Link
+                        key={categorie.id_cat}
+                        to={`/medicaments?categorie=${categorie.id_cat}`}
+                        className={surCatalogue && categorieActive === String(categorie.id_cat) ? 'active' : ''}
+                    >
                         {categorie.nom}
                     </Link>
                 ))}

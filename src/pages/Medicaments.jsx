@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router';
 
 import './Medicaments.css';
 
@@ -7,13 +8,35 @@ import MedicamentCard from '../components/MedicamentCard.jsx';
 
 function Medicaments() {
     const [medicaments, setMedicaments] = useState([]);
-    const [categorie, setCategorie] = useState("");
-    const [prix, setPrix] = useState("");
-    const [nom, setNom] = useState("");
-    const [tri, setTri] = useState("");
     const [categories, setCategories] = useState([]);
-    const [page, setPage] = useState(1);
     const [page_number, setPage_number] = useState(1);
+
+    // les filtres sont lus dans l'adresse (ex : /medicaments?categorie=3&nom=doli)
+    const [params, setParams] = useSearchParams();
+    const categorie = params.get('categorie') ?? '';
+    const prix = params.get('prix') ?? '';
+    const nom = params.get('nom') ?? '';
+    const tri = params.get('tri') ?? '';
+    const page = Number(params.get('page') ?? 1);
+
+    // change un filtre dans l'adresse et revient a la page 1
+    function changerFiltre(cle, valeur) {
+        const nouveaux = new URLSearchParams(params);
+        if (valeur === '') {
+            nouveaux.delete(cle);
+        } else {
+            nouveaux.set(cle, valeur);
+        }
+        nouveaux.delete('page');
+        setParams(nouveaux, { replace: true });
+    }
+
+    // change seulement la page
+    function changerPage(numero) {
+        const nouveaux = new URLSearchParams(params);
+        nouveaux.set('page', numero);
+        setParams(nouveaux);
+    }
     const [chargementMedicament, setChargementMedicament] = useState(true);
     const [chargementCategorie, setChargementCategorie] = useState(true);
     const [erreur, setErreur] = useState('');
@@ -28,7 +51,7 @@ function Medicaments() {
                 try {
                     setChargementMedicament(true);
                     setErreur('');
-                    const reponse = await fetch(`http://localhost:3000/api/medicament?categorie=${categorie}&prix=${prix}&nom=${nom}&tri=${tri}&page=${page}`, {
+                    const reponse = await fetch(`http://localhost:3000/api/medicament?categorie=${categorie}&prix=${prix}&nom=${encodeURIComponent(nom)}&tri=${tri}&page=${page}`, {
                         signal: controller.signal,
                         credentials: 'include'
                     });
@@ -92,95 +115,151 @@ function Medicaments() {
         chargerCategorie();
     }, []);
 
+    // nom de la categorie choisie, pour le titre
+    const categorieChoisie = categories.find((c) => String(c.id_cat) === categorie);
+
     if (chargementCategorie) {
         return (
-            <section className="library-page">
-                <h1 className="library-page__title">Nos médicaments</h1>
+            <section className="catalogue-page">
                 <p>Chargement des médicaments...</p>
             </section>
         );
     }
 
     return (
-        <section className="library-page">
-            <h1 className="library-page__title">Nos médicaments</h1>
+        <section className="catalogue-page">
+            <div className="catalogue">
+                {/* colonne des filtres */}
+                <aside className="filtres">
+                    <div className="filtres__entete">
+                        <h2>Filtres</h2>
+                        <button className="filtres__reset" onClick={() => setParams({})}>
+                            Réinitialiser
+                        </button>
+                    </div>
 
-            <select onChange={(e) => {
-                setCategorie(e.target.value);
-                setPage(1);
-            }} value={categorie}>
-                <option value="">Toutes les catégories</option>
-                {categories.map((categorie) => (
-                    <option key={categorie.id_cat} value={categorie.id_cat}>
-                        {categorie.nom}
-                    </option>
-                ))}
-            </select>
+                    {/* recherche par nom */}
+                    <div className="filtres__bloc">
+                        <h3>Nom du médicament</h3>
+                        <input
+                            type="search"
+                            className="filtres__champ"
+                            onChange={(e) => changerFiltre('nom', e.target.value)}
+                            value={nom}
+                            maxLength={100}
+                            placeholder="Ex. Doliprane…"
+                        />
+                    </div>
 
-            <select onChange={(e) => {
-                setTri(e.target.value);
-                setPage(1);
-            }} value={tri}>
-                <option value="">Toutes les tries</option>
-                <option value="nom">Nom</option>
-                <option value="prix">Prix</option>
-            </select>
-
-            {erreur && <p>{erreur}</p>}
-
-            <input type="number" onChange={(e) => {
-                setPrix(e.target.value);
-                setPage(1);
-            }} value={prix} placeholder="Entrer un prix max" />
-
-            {categorie !== "" && moyenne && (
-                <div className="stat">
-                    <p>{moyenne.nombre_medicaments} : nombre de médicaments disponibles</p>
-                    <p>{moyenne.prix_moyen} € : prix moyen HT</p>
-                </div>
-            )}
-
-            <input type="search" onChange={(e) => {
-                setNom(e.target.value);
-                setPage(1);
-            }} value={nom} maxLength={100} placeholder="Entrer un nom" />
-
-            <div className="library-page__list">
-                {chargementMedicament ? <section className="library-page">
-                    <h1 className="library-page__title">Nos médicaments</h1>
-                    <p>Chargement des médicaments...</p>
-                </section> :
-                    medicaments.length === 0 && !erreur ? <p>Aucun médicament ne correspond</p> :
-                        medicaments.map((medicament) => (
-                            <MedicamentCard
-                                key={medicament.id_med}
-                                id_med={medicament.id_med}
-                                nom={medicament.nom}
-                                dosage={medicament.dosage}
-                                forme={medicament.forme}
-                                prix_ht={medicament.prix_ht}
-                                categorie_nom={medicament.categorie_nom}
+                    {/* une seule categorie a la fois */}
+                    <div className="filtres__bloc">
+                        <h3>Catégorie</h3>
+                        <label className="filtres__choix">
+                            <input
+                                type="radio"
+                                name="categorie"
+                                checked={categorie === ''}
+                                onChange={() => changerFiltre('categorie', '')}
                             />
-                        ))
-                }
+                            Toutes
+                        </label>
+                        {categories.map((c) => (
+                            <label key={c.id_cat} className="filtres__choix">
+                                <input
+                                    type="radio"
+                                    name="categorie"
+                                    checked={categorie === String(c.id_cat)}
+                                    onChange={() => changerFiltre('categorie', String(c.id_cat))}
+                                />
+                                {c.nom}
+                            </label>
+                        ))}
+                    </div>
+
+                    {/* prix maximum */}
+                    <div className="filtres__bloc">
+                        <h3>Prix max (HT)</h3>
+                        <input
+                            type="number"
+                            min="0"
+                            className="filtres__champ"
+                            onChange={(e) => changerFiltre('prix', e.target.value)}
+                            value={prix}
+                            placeholder="Ex. 10 €"
+                        />
+                    </div>
+                </aside>
+
+                {/* liste des produits */}
+                <div className="catalogue__contenu">
+                    <div className="catalogue__entete">
+                        <div>
+                            <h1>{categorieChoisie ? categorieChoisie.nom : 'Tous les produits'}</h1>
+                            {/* statistiques de la categorie */}
+                            {categorie !== '' && moyenne && (
+                                <p className="catalogue__stat">
+                                    {moyenne.nombre_medicaments} produits · prix moyen {Number(moyenne.prix_moyen).toLocaleString('fr-FR')} € HT
+                                </p>
+                            )}
+                        </div>
+
+                        <label className="catalogue__tri">
+                            Trier par
+                            <select onChange={(e) => changerFiltre('tri', e.target.value)} value={tri}>
+                                <option value="">Pertinence</option>
+                                <option value="nom">Nom</option>
+                                <option value="prix">Prix</option>
+                            </select>
+                        </label>
+                    </div>
+
+                    {erreur && <p className="catalogue__message">{erreur}</p>}
+
+                    {chargementMedicament ? (
+                        <p className="catalogue__message">Chargement des médicaments...</p>
+                    ) : medicaments.length === 0 && !erreur ? (
+                        <p className="catalogue__message">Aucun médicament ne correspond.</p>
+                    ) : (
+                        <div className="catalogue__grille">
+                            {medicaments.map((medicament) => (
+                                <MedicamentCard
+                                    key={medicament.id_med}
+                                    id_med={medicament.id_med}
+                                    nom={medicament.nom}
+                                    image={medicament.image}
+                                    dosage={medicament.dosage}
+                                    forme={medicament.forme}
+                                    prix_ht={medicament.prix_ht}
+                                    taux_tva={medicament.taux_tva}
+                                    stock={medicament.stock}
+                                    categorie_nom={medicament.categorie_nom}
+                                />
+                            ))}
+                        </div>
+                    )}
+
+                    {/* pagination */}
+                    {page_number > 1 && (
+                        <div className="pagination">
+                            <button disabled={page <= 1} onClick={() => changerPage(page - 1)}>
+                                ‹
+                            </button>
+                            {Array.from({ length: page_number }, (_, i) => i + 1).map((numero) => (
+                                <button
+                                    key={numero}
+                                    className={numero === page ? 'active' : ''}
+                                    onClick={() => changerPage(numero)}
+                                >
+                                    {numero}
+                                </button>
+                            ))}
+                            <button disabled={page >= page_number} onClick={() => changerPage(page + 1)}>
+                                ›
+                            </button>
+                        </div>
+                    )}
+                </div>
             </div>
-            {Array.from({ length: page_number }, (_, i) => i + 1)
-                .map(numero => (
-                    <button key={numero} onClick={() => setPage(numero)}>
-                        {numero}
-                    </button>
-                ))
-            }
-            {page > 1 && (
-                <button onClick={() => setPage(page - 1)}>
-                    Précédent
-                </button>
-            )}
-            {page < page_number && (
-                <button onClick={() => setPage(page + 1)}>
-                    Suivant
-                </button>
-            )}
         </section>
     );
 }
