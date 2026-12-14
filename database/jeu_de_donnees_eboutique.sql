@@ -35,9 +35,9 @@ INSERT INTO categorie (id_cat, nom, description) VALUES
 -- (haché avec bcrypt, compatible avec le paquet bcrypt de Node)
 -- -------------------------------------------------------------
 INSERT INTO utilisateur (id_uti, nom, email, mot_de_passe, role, adresse, premiere_connexion) VALUES
-(1, 'Administrateur GSB',   'admin@gsb.fr',           '$2b$10$.Bj3RByYnWrT2RVM6OAUJeM2HiV0aWTq0EMT4GkX00v.uFBbnfDH.', 'admin',         '12 rue de la Paix, 75002 Paris',            0),
-(2, 'Laboratoire Helios',   'contact@helios-lab.fr',  '$2b$10$.Bj3RByYnWrT2RVM6OAUJeM2HiV0aWTq0EMT4GkX00v.uFBbnfDH.', 'fournisseur',   '45 avenue Jean Jaurès, 69007 Lyon',         0),
-(3, 'Pharmalis',            'contact@pharmalis.fr',   '$2b$10$.Bj3RByYnWrT2RVM6OAUJeM2HiV0aWTq0EMT4GkX00v.uFBbnfDH.', 'fournisseur',   '8 boulevard de la Liberté, 59000 Lille',    0),
+(1, 'Administrateur GSB',   'admin@gsb.fr',           '$2b$10$.Bj3RByYnWrT2RVM6OAUJeM2HiV0aWTq0EMT4GkX00v.uFBbnfDH.', 'admin',         '12 rue de la Paix, 75002 Paris',            1),
+(2, 'Laboratoire Helios',   'contact@helios-lab.fr',  '$2b$10$.Bj3RByYnWrT2RVM6OAUJeM2HiV0aWTq0EMT4GkX00v.uFBbnfDH.', 'fournisseur',   '45 avenue Jean Jaurès, 69007 Lyon',         1),
+(3, 'Pharmalis',            'contact@pharmalis.fr',   '$2b$10$.Bj3RByYnWrT2RVM6OAUJeM2HiV0aWTq0EMT4GkX00v.uFBbnfDH.', 'fournisseur',   '8 boulevard de la Liberté, 59000 Lille',    1),
 (4, 'Dr Claire Martin',     'claire.martin@medecin.fr','$2b$10$.Bj3RByYnWrT2RVM6OAUJeM2HiV0aWTq0EMT4GkX00v.uFBbnfDH.', 'professionnel', '3 place du Marché, 92100 Boulogne-Billancourt', 1),
 (5, 'Pharmacie du Centre',  'pharmacie.centre@pharma.fr','$2b$10$.Bj3RByYnWrT2RVM6OAUJeM2HiV0aWTq0EMT4GkX00v.uFBbnfDH.', 'professionnel', '27 rue Victor Hugo, 93100 Montreuil',     1);
 
