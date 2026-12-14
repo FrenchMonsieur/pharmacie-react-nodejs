@@ -22,10 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
-<<<<<<< HEAD
-=======
-# cours en pdf (ne pas publier)
->>>>>>> a01b757badc69c5ca7abdbe155afdba359250118
 *.pdf
 .env
 .env.example
