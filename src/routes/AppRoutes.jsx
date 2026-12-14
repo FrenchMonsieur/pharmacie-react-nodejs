@@ -37,7 +37,7 @@ function AppRoutes({ utilisateur, setUtilisateur, chargement }) {
             return <Navigate to="/connexion" replace />;
         }
         if (utilisateur.premiere_connexion !== 1) {
-            return <Navigate to="/medicaments" replace />;
+            return <Navigate to="/" replace />;
         }
         return <ChangementMdp setUtilisateur={setUtilisateur} />;
     }

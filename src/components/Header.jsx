@@ -1,11 +1,14 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router';
 import Logo from './Logo.jsx';
+import ConseilPopup from './ConseilPopup.jsx';
 import './Header.css';
 
 // utilisateur et setUtilisateur sont reçus en props depuis App.jsx
 function Header({ utilisateur, setUtilisateur }) {
     const [categories, setCategories] = useState([]);
+    const [popupOuvert, setPopupOuvert] = useState(false);
+    const champRecherche = useRef(null);
     const naviguer = useNavigate();
 
     // page et categorie actuelles, pour souligner le bon lien
@@ -37,6 +40,18 @@ function Header({ utilisateur, setUtilisateur }) {
         chargerCategories();
     }, [utilisateur]);
 
+    // ctrl + k (ou cmd + k) place le curseur dans la recherche, comme indique dans le champ
+    useEffect(() => {
+        function raccourci(e) {
+            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+                e.preventDefault();
+                champRecherche.current?.focus();
+            }
+        }
+        window.addEventListener('keydown', raccourci);
+        return () => window.removeEventListener('keydown', raccourci);
+    }, []);
+
     // envoie la recherche au catalogue
     function rechercher(e) {
         e.preventDefault();
@@ -66,8 +81,12 @@ function Header({ utilisateur, setUtilisateur }) {
             {/* bandeau du haut */}
             <div className="header__bandeau">
                 <span>Une pharmacie à votre écoute, même en ligne.</span>
-                <a href="#">Besoin d'un conseil ? ↗</a>
+                <span className="header__maquette">Maquette conceptuelle · Prix et disponibilités fictifs</span>
+                {/* ouvre la pop-up appeler / envoyer un mail */}
+                <button className="header__aide" onClick={() => setPopupOuvert(true)}>Besoin d'un conseil ? ↗</button>
             </div>
+
+            <ConseilPopup ouvert={popupOuvert} fermer={() => setPopupOuvert(false)} />
 
             {/* logo, recherche, compte, panier */}
             <div className="header__principal">
@@ -83,7 +102,10 @@ function Header({ utilisateur, setUtilisateur }) {
                         type="search"
                         name="recherche"
                         placeholder="Rechercher un médicament, un produit, une marque…"
+                        ref={champRecherche}
                     />
+                    {/* rappel du raccourci clavier */}
+                    <kbd className="header__raccourci">Ctrl K</kbd>
                 </form>
 
                 {/* liens du compte : seulement si quelqu'un est connecté */}
@@ -137,7 +159,13 @@ function Header({ utilisateur, setUtilisateur }) {
                         {categorie.nom}
                     </Link>
                 ))}
-                <a href="#" className="header__conseils">Les conseils du pharmacien</a>
+                <a href="#" className="header__conseils">
+                    {/* icone bulle */}
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                        <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" />
+                    </svg>
+                    Les conseils du pharmacien
+                </a>
             </nav>
         </header>
     );

@@ -1,0 +1,134 @@
+/* carte en 2 colonnes : panneau menthe + formulaire */
+.connexion {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    max-width: 1040px;
+    margin: 24px auto;
+    overflow: hidden;
+    background: var(--blanc);
+    border: 1px solid var(--bordure);
+    border-radius: 24px;
+}
+
+/* ===== panneau de gauche ===== */
+.connexion__panneau {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 20px;
+    padding: 56px;
+    background: var(--menthe);
+}
+
+.connexion__panneau h1 {
+    font-size: 36px;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+}
+
+.connexion__panneau p {
+    color: var(--gris-ardoise);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* petits points verts */
+.connexion__panneau ul {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.connexion__panneau li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.connexion__panneau li::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--vert);
+}
+
+/* ===== formulaire de droite ===== */
+.conteneur-connexion {
+    padding: 56px;
+}
+
+.connexion__surtitre {
+    color: var(--vert);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.conteneur-connexion h2 {
+    margin-top: 8px;
+    font-size: 28px;
+}
+
+.connexion__intro {
+    margin: 8px 0 32px;
+    color: var(--gris-ardoise);
+    font-size: 14px;
+}
+
+/* un champ = label + input + erreur */
+.groupe-formulaire {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.groupe-formulaire label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.groupe-formulaire input {
+    height: 48px;
+    padding: 0 16px;
+    box-sizing: border-box;
+    background: var(--blanc-clinique);
+    border: 1px solid var(--bordure);
+    border-radius: 12px;
+    font: 14px var(--police);
+    color: var(--bleu-nuit);
+}
+
+.groupe-formulaire input:focus {
+    outline: 2px solid var(--vert);
+    background: var(--blanc);
+}
+
+.message-erreur {
+    color: #B42318;
+    font-size: 12px;
+}
+
+/* bouton vert pleine largeur */
+.bouton-connexion {
+    width: 100%;
+    height: 48px;
+    margin-top: 8px;
+    background: var(--vert);
+    border: none;
+    border-radius: 12px;
+    color: var(--blanc);
+    font: 600 14px var(--police);
+    cursor: pointer;
+}
+
+.bouton-connexion:hover {
+    filter: brightness(0.95);
+}
