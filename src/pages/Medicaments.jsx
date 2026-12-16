@@ -53,6 +53,8 @@ function Medicaments() {
                     setErreur('');
                     const reponse = await fetch(`http://localhost:3000/api/medicament?categorie=${categorie}&prix=${prix}&nom=${encodeURIComponent(nom)}&tri=${tri}&page=${page}`, {
                         signal: controller.signal,
+                        // credentials: 'include' autorise le navigateur à recevoir (et plus tard envoyer) le cookie de l'API
+                        // Sans cette ligne, le navigateur ignore le cookie envoyé par l'API : on ne serait jamais connecté
                         credentials: 'include'
                     });
 

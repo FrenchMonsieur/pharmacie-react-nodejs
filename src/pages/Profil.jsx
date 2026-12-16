@@ -11,6 +11,8 @@ function Profil() {
     useEffect(() => {
         async function chargerProfil() {
             try {
+                // credentials: 'include' autorise le navigateur à recevoir (et plus tard envoyer) le cookie de l'API
+                // Sans cette ligne, le navigateur ignore le cookie envoyé par l'API : on ne serait jamais connecté
                 const reponse = await fetch('http://localhost:3000/api/remember-me', {
                     credentials: 'include'
                 });

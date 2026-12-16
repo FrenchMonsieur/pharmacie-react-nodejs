@@ -30,7 +30,7 @@ const ChangementMdp = ({ setUtilisateur }) => {
 
     // Gère l'envoi du formulaire
     const gererSoumission = async (e) => {
-        e.preventDefault();
+        e.preventDefault(); // empêche le rechargement de la page lors de la soumission du formulaire
 
         // Vérifie les champs du formulaire
         const erreursValidation = validerFormulaire();
@@ -40,6 +40,8 @@ const ChangementMdp = ({ setUtilisateur }) => {
         }
 
         try {
+            // credentials: 'include' autorise le navigateur à recevoir (et plus tard envoyer) le cookie de l'API
+            // Sans cette ligne, le navigateur ignore le cookie envoyé par l'API : on ne serait jamais connecté
             const reponse = await fetch("http://localhost:3000/api/ChangementMotDePasse", {
                 credentials: 'include',
                 method: "POST",

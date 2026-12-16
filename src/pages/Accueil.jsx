@@ -25,6 +25,8 @@ function Accueil() {
     useEffect(() => {
         async function chargerAccueil() {
             try {
+                // credentials: 'include' autorise le navigateur à recevoir (et plus tard envoyer) le cookie de l'API
+                // Sans cette ligne, le navigateur ignore le cookie envoyé par l'API : on ne serait jamais connecté
                 const [reponseCategories, reponseMedicaments] = await Promise.all([
                     fetch('http://localhost:3000/api/categories', { credentials: 'include' }),
                     fetch('http://localhost:3000/api/medicament?page=1', { credentials: 'include' })
