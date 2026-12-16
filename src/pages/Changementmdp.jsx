@@ -53,6 +53,14 @@ const ChangementMdp = ({ setUtilisateur }) => {
                 },
                 body: JSON.stringify({ ancien_mot_de_passe, mot_de_passe, confirmer_mot_de_passe }),
             });
+            // 401 : la session a expiré (15 min sans activité)
+            // on vide l'utilisateur, ce qui renvoie automatiquement vers la page de connexion
+            if (reponse.status === 401) {
+                toast.info('Votre session a expiré, veuillez vous reconnecter.', { toastId: 'session-expiree' });
+                setUtilisateur(null);
+                return;
+            }
+
             const donnees = await reponse.json();
 
             if (reponse.ok) {

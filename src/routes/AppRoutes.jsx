@@ -44,10 +44,11 @@ function AppRoutes({ utilisateur, setUtilisateur, chargement }) {
 
     return (
         <Routes>
-            <Route path="/" element={pageProtegee(<Accueil />)} />
-            <Route path="/medicaments" element={pageProtegee(<Medicaments />)} />
-            <Route path="/medicaments/:id" element={pageProtegee(<Detail />)} />
-            <Route path="/profil" element={pageProtegee(<Profil />)} />
+            {/* setUtilisateur est donné aux pages pour qu'elles puissent vider l'utilisateur si la session a expiré (réponse 401) */}
+            <Route path="/" element={pageProtegee(<Accueil setUtilisateur={setUtilisateur} />)} />
+            <Route path="/medicaments" element={pageProtegee(<Medicaments setUtilisateur={setUtilisateur} />)} />
+            <Route path="/medicaments/:id" element={pageProtegee(<Detail setUtilisateur={setUtilisateur} />)} />
+            <Route path="/profil" element={pageProtegee(<Profil setUtilisateur={setUtilisateur} />)} />
             {/* la connexion reste accessible à tout le monde */}
             <Route path="/connexion" element={<Connexion setUtilisateur={setUtilisateur} />} />
             <Route path="/changementmdp" element={pageChangementMdp()} />

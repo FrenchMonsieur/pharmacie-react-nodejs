@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
+import { toast } from 'react-toastify';
 
 import './Accueil.css';
 
@@ -15,7 +16,8 @@ const CONSEILS = [
     { tag: 'Allergies', titre: 'Pollens : préparer le printemps sans éternuer', lecture: '5 min de lecture', couleur: '#EEEAF8', image: 'conseil-allergies.jpg' }
 ];
 
-function Accueil() {
+// setUtilisateur est reçu en props depuis App.jsx (en passant par AppRoutes)
+function Accueil({ setUtilisateur }) {
     const [categories, setCategories] = useState([]);
     const [nombres, setNombres] = useState({});
     const [essentiels, setEssentiels] = useState([]);
@@ -31,6 +33,14 @@ function Accueil() {
                     fetch('http://localhost:3000/api/categories', { credentials: 'include' }),
                     fetch('http://localhost:3000/api/medicament?page=1', { credentials: 'include' })
                 ]);
+
+                // 401 : la session a expiré (15 min sans activité)
+                // on vide l'utilisateur, ce qui renvoie automatiquement vers la page de connexion
+                if (reponseCategories.status === 401 || reponseMedicaments.status === 401) {
+                    toast.info('Votre session a expiré, veuillez vous reconnecter.', { toastId: 'session-expiree' });
+                    setUtilisateur(null);
+                    return;
+                }
 
                 if (!reponseCategories.ok || !reponseMedicaments.ok) {
                     throw new Error('Erreur HTTP');

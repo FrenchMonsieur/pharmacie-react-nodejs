@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router';
+import { toast } from 'react-toastify';
 import Logo from './Logo.jsx';
 import ConseilPopup from './ConseilPopup.jsx';
 import './Header.css';
@@ -30,6 +31,14 @@ function Header({ utilisateur, setUtilisateur }) {
                 const reponse = await fetch('http://localhost:3000/api/categories', {
                     credentials: 'include'
                 });
+
+                // 401 : la session a expiré, on vide l'utilisateur (retour à la page de connexion)
+                if (reponse.status === 401) {
+                    toast.info('Votre session a expiré, veuillez vous reconnecter.', { toastId: 'session-expiree' });
+                    setUtilisateur(null);
+                    return;
+                }
+
                 if (reponse.ok) {
                     setCategories(await reponse.json());
                 }

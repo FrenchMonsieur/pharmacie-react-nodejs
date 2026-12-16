@@ -8,16 +8,13 @@ import Footer from './components/Footer.jsx';
 import AppRoutes from './routes/AppRoutes.jsx';
 
 function App() {
-    // l'utilisateur connecté (ou null si personne) est gardé ici, tout en haut de l'application,
-    // puis transmis en props aux composants qui en ont besoin
+    // l'utilisateur connecté (ou null si personne) est gardé ici, tout en haut de l'application, puis transmis en props aux composants qui en ont besoin
     const [utilisateur, setUtilisateur] = useState(null);
 
-    // true tant que le serveur n'a pas répondu : sans ça, au rechargement de la page,
-    // React croirait que personne n'est connecté et renverrait vers la connexion trop tôt
+    // true tant que le serveur n'a pas répondu : sans ça, au rechargement de la page, React croirait que personne n'est connecté et renverrait vers la connexion trop tôt
     const [chargement, setChargement] = useState(true);
 
-    // au chargement du site, on demande au serveur si quelqu'un est déjà connecté
-    // (la session existe toujours côté serveur même si on recharge la page)
+    // au démarrage, on demande au serveur qui est connecté
     useEffect(() => {
         async function chargerUtilisateur() {
             try {
@@ -33,8 +30,7 @@ function App() {
                 }
             } catch (err) {
                 console.error(err);
-            } finally {
-                // réponse reçue (ou serveur injoignable) : on sait maintenant qui est connecté
+            } finally { // on a reçu une réponse du serveur, on peut arrêter le chargement
                 setChargement(false);
             }
         }

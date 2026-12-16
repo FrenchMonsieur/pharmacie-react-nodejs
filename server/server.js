@@ -122,11 +122,12 @@ app.use(session({
     secret: process.env.SESSION_SECRET, // jamais écrit en clair dans le code
     resave: false,
     saveUninitialized: false,
+    rolling: true,            // la durée de vie repart à zéro à chaque requête
     cookie: {
         httpOnly: true,       // le JavaScript de la page ne peut pas lire le cookie
         sameSite: 'lax',      // limite l'envoi du cookie depuis un autre site
         secure: false,        // false en local (HTTP) ; true en production (HTTPS)
-        maxAge: 30 * 24 * 60 * 60 * 1000 // durée de vie : 1 mois (30 jours)
+        maxAge: 15 * 60 * 1000 // durée de vie : 15 minutes
     }
 }));
 

@@ -11,7 +11,8 @@ function euro(montant) {
     return Number(montant).toLocaleString('fr-FR', { style: 'currency', currency: 'EUR' });
 }
 
-function Detail() {
+// setUtilisateur est reçu en props depuis App.jsx (en passant par AppRoutes)
+function Detail({ setUtilisateur }) {
     const [medicament, setMedicament] = useState(null);
     const [similaires, setSimilaires] = useState([]);
     const [quantite, setQuantite] = useState(1);
@@ -33,6 +34,14 @@ function Detail() {
                 const reponse = await fetch(`http://localhost:3000/api/medicament/${id}`, {
                     credentials: 'include'
                 });
+
+                // 401 : la session a expiré (15 min sans activité)
+                // on vide l'utilisateur, ce qui renvoie automatiquement vers la page de connexion
+                if (reponse.status === 401) {
+                    toast.info('Votre session a expiré, veuillez vous reconnecter.', { toastId: 'session-expiree' });
+                    setUtilisateur(null);
+                    return;
+                }
 
                 if (!reponse.ok) {
                     throw new Error(`Erreur HTTP ${reponse.status}`);

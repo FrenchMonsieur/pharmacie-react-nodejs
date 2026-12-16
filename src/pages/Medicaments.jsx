@@ -1,13 +1,15 @@
 
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
+import { toast } from 'react-toastify';
 
 import './Medicaments.css';
 
 import MedicamentCard from '../components/MedicamentCard.jsx';
 import ConseilPopup from '../components/ConseilPopup.jsx';
 
-function Medicaments() {
+// setUtilisateur est reçu en props depuis App.jsx (en passant par AppRoutes)
+function Medicaments({ setUtilisateur }) {
     const [medicaments, setMedicaments] = useState([]);
     const [categories, setCategories] = useState([]);
     const [page_number, setPage_number] = useState(1);
@@ -60,6 +62,14 @@ function Medicaments() {
                         credentials: 'include'
                     });
 
+                    // 401 : la session a expiré (15 min sans activité)
+                    // on vide l'utilisateur, ce qui renvoie automatiquement vers la page de connexion
+                    if (reponse.status === 401) {
+                        toast.info('Votre session a expiré, veuillez vous reconnecter.', { toastId: 'session-expiree' });
+                        setUtilisateur(null);
+                        return;
+                    }
+
                     if (!reponse.ok) {
                         throw new Error(`Erreur HTTP ${reponse.status}`);
                     }
@@ -101,6 +111,14 @@ function Medicaments() {
                 const reponse = await fetch('http://localhost:3000/api/categories', {
                     credentials: 'include'
                 });
+
+                // 401 : la session a expiré, on renvoie vers la page de connexion
+                if (reponse.status === 401) {
+                    toast.info('Votre session a expiré, veuillez vous reconnecter.', { toastId: 'session-expiree' });
+                    setUtilisateur(null);
+                    return;
+                }
+
                 if (!reponse.ok) {
                     throw new Error(`Erreur HTTP ${reponse.status}`);
                 }

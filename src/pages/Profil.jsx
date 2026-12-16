@@ -1,6 +1,7 @@
 import { Link } from 'react-router';
 
 import { useEffect, useState } from 'react';
+import { toast } from 'react-toastify';
 
 import './Profil.css';
 
@@ -21,11 +22,12 @@ function initiales(nom) {
         .join('');
 }
 
-function Profil() {
-    const [utilisateur, setUtilisateur] = useState(null);
+// setUtilisateur est reçu en props depuis App.jsx (en passant par AppRoutes)
+// le state local s'appelle "profil" pour ne pas le confondre avec l'utilisateur connecté de App.jsxx   
+function Profil({ setUtilisateur }) {
+    const [profil, setProfil] = useState(null);
     const [chargement, setChargement] = useState(true);
     const [erreur, setErreur] = useState('');
-    const [nonConnecte, setNonConnecte] = useState(false);
 
     useEffect(() => {
         async function chargerProfil() {
@@ -36,8 +38,11 @@ function Profil() {
                     credentials: 'include'
                 });
 
+                // 401 : la session a expiré (15 min sans activité)
+                // on vide l'utilisateur, ce qui renvoie automatiquement vers la page de connexion
                 if (reponse.status === 401) {
-                    setNonConnecte(true);
+                    toast.info('Votre session a expiré, veuillez vous reconnecter.', { toastId: 'session-expiree' });
+                    setUtilisateur(null);
                     return;
                 }
 
@@ -47,7 +52,7 @@ function Profil() {
 
                 const donnees = await reponse.json();
 
-                setUtilisateur(donnees);
+                setProfil(donnees);
             } catch (err) {
                 console.error(err);
 
@@ -68,17 +73,6 @@ function Profil() {
         );
     }
 
-    if (nonConnecte) {
-        return (
-            <section className="profil-page">
-                <div className="profil-message">
-                    <p>Vous n'êtes pas connecté.</p>
-                    <Link to="/connexion" className="bouton bouton--principal">Se connecter</Link>
-                </div>
-            </section>
-        );
-    }
-
     if (erreur) {
         return (
             <section className="profil-page">
@@ -87,7 +81,7 @@ function Profil() {
         );
     }
 
-    const role = ROLES[utilisateur.role] || utilisateur.role;
+    const role = ROLES[profil.role] || profil.role;
 
     return (
         <section className="profil-page">
@@ -104,9 +98,9 @@ function Profil() {
                 {/* carte identité à gauche */}
                 <div className="profil__carte">
                     <div className="profil__bandeau"></div>
-                    <div className="profil__avatar">{initiales(utilisateur.nom)}</div>
-                    <h2>{utilisateur.nom}</h2>
-                    <p className="profil__email">{utilisateur.email}</p>
+                    <div className="profil__avatar">{initiales(profil.nom)}</div>
+                    <h2>{profil.nom}</h2>
+                    <p className="profil__email">{profil.email}</p>
                     <span className="profil__role">{role}</span>
                 </div>
 
@@ -120,7 +114,7 @@ function Profil() {
                         </span>
                         <div>
                             <p className="profil__label">Nom</p>
-                            <p className="profil__valeur">{utilisateur.nom}</p>
+                            <p className="profil__valeur">{profil.nom}</p>
                         </div>
                     </div>
 
@@ -130,7 +124,7 @@ function Profil() {
                         </span>
                         <div>
                             <p className="profil__label">E-mail</p>
-                            <p className="profil__valeur">{utilisateur.email}</p>
+                            <p className="profil__valeur">{profil.email}</p>
                         </div>
                     </div>
 
@@ -150,7 +144,7 @@ function Profil() {
                         </span>
                         <div>
                             <p className="profil__label">Adresse</p>
-                            <p className="profil__valeur">{utilisateur.adresse || 'Non renseignée'}</p>
+                            <p className="profil__valeur">{profil.adresse || 'Non renseignée'}</p>
                         </div>
                     </div>
                 </div>
