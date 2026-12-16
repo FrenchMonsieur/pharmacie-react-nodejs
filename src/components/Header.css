@@ -16,6 +16,25 @@
     text-decoration: none;
 }
 
+/* bouton "besoin d'un conseil ?" : ressemble a un lien */
+.header__aide {
+    padding: 0;
+    background: none;
+    border: none;
+    color: var(--vert);
+    font: 600 12px var(--police);
+    cursor: pointer;
+}
+
+.header__aide:hover {
+    text-decoration: underline;
+}
+
+/* texte du milieu du bandeau (comme le figma) */
+.header__maquette {
+    opacity: 0.8;
+}
+
 /* ligne principale */
 .header__principal {
     height: 104px;
@@ -44,7 +63,7 @@
 .header__recherche input {
     width: 100%;
     height: 48px;
-    padding: 0 16px 0 46px;
+    padding: 0 64px 0 46px;
     box-sizing: border-box;
     background: var(--blanc-clinique);
     border: 1px solid var(--bordure);
@@ -55,6 +74,17 @@
 
 .header__recherche input:focus {
     outline: 2px solid var(--vert);
+}
+
+/* petit rappel "ctrl k" a droite du champ */
+.header__raccourci {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--gris-ardoise);
+    font: 11px var(--police);
+    opacity: 0.7;
 }
 
 /* compte et panier */
@@ -130,6 +160,9 @@
 }
 
 .header__nav .header__conseils {
+    display: flex;
+    align-items: center;
+    gap: 8px;
     margin-left: auto;
     padding-left: 24px;
     color: var(--vert);

@@ -26,5 +26,3 @@ dist-ssr
 .env
 .env.example
 
-# captures de test faites par claude
-Claude outputs/
