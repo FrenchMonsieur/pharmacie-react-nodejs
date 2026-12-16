@@ -1,0 +1,103 @@
+/* fond sombre sur toute la page */
+.popup__fond {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: rgba(19, 41, 61, 0.45);
+}
+
+/* la carte blanche */
+.popup {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    padding: 32px;
+    box-sizing: border-box;
+    background: var(--blanc);
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(19, 41, 61, 0.25);
+}
+
+.popup__fermer {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 32px;
+    height: 32px;
+    background: var(--blanc-clinique);
+    border: none;
+    border-radius: 50%;
+    color: var(--gris-ardoise);
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.popup__surtitre {
+    color: var(--vert);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.popup h2 {
+    margin-top: 6px;
+    font-size: 26px;
+}
+
+.popup__intro {
+    margin: 8px 0 24px;
+    color: var(--gris-ardoise);
+    font-size: 14px;
+}
+
+/* un choix = icone + 2 lignes de texte */
+.popup__choix {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 12px;
+    padding: 16px;
+    border: 1px solid var(--bordure);
+    border-radius: 14px;
+    color: var(--bleu-nuit);
+    text-decoration: none;
+}
+
+.popup__choix:hover {
+    border-color: var(--vert);
+    background: var(--blanc-clinique);
+}
+
+.popup__choix strong {
+    display: block;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.popup__choix span span {
+    color: var(--gris-ardoise);
+    font-size: 13px;
+}
+
+.popup__icone {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    background: var(--menthe);
+    border-radius: 12px;
+    color: var(--vert);
+}
+
+.popup__note {
+    margin-top: 8px;
+    color: var(--gris-ardoise);
+    font-size: 12px;
+    text-align: center;
+}

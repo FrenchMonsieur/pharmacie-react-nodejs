@@ -2,6 +2,9 @@ import { useState } from "react";
 import { useNavigate } from "react-router";
 import { toast } from "react-toastify";
 
+import "./Connexion.css";
+import PanneauConnexion from "../components/PanneauConnexion.jsx";
+
 // setUtilisateur est reçu en props depuis App.jsx (en passant par AppRoutes)
 const Connexion = ({ setUtilisateur }) => {
     const [email, setEmail] = useState("");
@@ -60,7 +63,7 @@ const Connexion = ({ setUtilisateur }) => {
                     naviguer("/changementmdp");
                     toast.info("Veuillez changer votre mot de passe.");
                 } else {
-                    naviguer("/medicaments");
+                    naviguer("/"); // après la connexion : page d'accueil
                     toast.success("Connexion réussie !");
                 }
             } else {
@@ -76,35 +79,43 @@ const Connexion = ({ setUtilisateur }) => {
 
 
     return (
-        <div className="conteneur-connexion">
-            <h2>Connexion</h2>
-            <form onSubmit={gererSoumission}>
-                <div className="groupe-formulaire">
-                    <label>Email</label>
-                    <input
-                        type="email"
-                        name="email"
-                        placeholder="Saisissez votre email"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                    />
-                    {erreurs.email && <span className="message-erreur">{erreurs.email}</span>}
-                </div>
-                <div className="groupe-formulaire">
-                    <label>Mot de passe</label>
-                    <input
-                        type="password"
-                        name="mot_de_passe"
-                        placeholder="Saisissez votre mot de passe"
-                        value={mot_de_passe}
-                        onChange={(e) => setMotDePasse(e.target.value)}
-                    />
-                    {erreurs.mot_de_passe && <span className="message-erreur">{erreurs.mot_de_passe}</span>}
-                </div>
-                <button type="submit" className="bouton-connexion">
-                    Se connecter
-                </button>
-            </form>
+        <div className="connexion">
+            {/* panneau menthe a gauche */}
+            <PanneauConnexion />
+
+            {/* formulaire a droite */}
+            <div className="conteneur-connexion">
+                <p className="connexion__surtitre">Espace professionnel</p>
+                <h2>Connexion</h2>
+                <p className="connexion__intro">Connectez-vous avec l'adresse e-mail fournie par votre administrateur.</p>
+                <form onSubmit={gererSoumission}>
+                    <div className="groupe-formulaire">
+                        <label>Email</label>
+                        <input
+                            type="email"
+                            name="email"
+                            placeholder="Saisissez votre email"
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
+                        />
+                        {erreurs.email && <span className="message-erreur">{erreurs.email}</span>}
+                    </div>
+                    <div className="groupe-formulaire">
+                        <label>Mot de passe</label>
+                        <input
+                            type="password"
+                            name="mot_de_passe"
+                            placeholder="Saisissez votre mot de passe"
+                            value={mot_de_passe}
+                            onChange={(e) => setMotDePasse(e.target.value)}
+                        />
+                        {erreurs.mot_de_passe && <span className="message-erreur">{erreurs.mot_de_passe}</span>}
+                    </div>
+                    <button type="submit" className="bouton-connexion">
+                        Se connecter
+                    </button>
+                </form>
+            </div>
         </div>
     );
 };

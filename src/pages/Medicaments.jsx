@@ -1,15 +1,17 @@
 
 import { useEffect, useState } from 'react';
-import { useSearchParams } from 'react-router';
+import { Link, useSearchParams } from 'react-router';
 
 import './Medicaments.css';
 
 import MedicamentCard from '../components/MedicamentCard.jsx';
+import ConseilPopup from '../components/ConseilPopup.jsx';
 
 function Medicaments() {
     const [medicaments, setMedicaments] = useState([]);
     const [categories, setCategories] = useState([]);
     const [page_number, setPage_number] = useState(1);
+    const [popupOuvert, setPopupOuvert] = useState(false);
 
     // les filtres sont lus dans l'adresse (ex : /medicaments?categorie=3&nom=doli)
     const [params, setParams] = useSearchParams();
@@ -130,6 +132,26 @@ function Medicaments() {
 
     return (
         <section className="catalogue-page">
+            {/* fil d'ariane */}
+            <nav className="catalogue__ariane">
+                <Link to="/">Accueil</Link>
+                <span>›</span>
+                <span className="catalogue__ariane-actif">{categorieChoisie ? categorieChoisie.nom : 'Tous les produits'}</span>
+            </nav>
+
+            {/* petit bandeau du haut (comme le figma) */}
+            <div className="catalogue__hero">
+                <div className="catalogue__hero-texte">
+                    <p className="catalogue__surtitre">L'attention au quotidien</p>
+                    <h1>Votre pharmacie,<br />simplement.</h1>
+                    <p>Médicaments sans ordonnance, soins et essentiels du quotidien. Un choix clair, accompagné du conseil de votre pharmacien.</p>
+                </div>
+                <div className="catalogue__hero-photo">
+                    <img src="/images/accueil-pharmacie.jpg" alt="" />
+                    <p className="catalogue__hero-badge">Le conseil fait la différence.</p>
+                </div>
+            </div>
+
             <div className="catalogue">
                 {/* colonne des filtres */}
                 <aside className="filtres">
@@ -260,8 +282,19 @@ function Medicaments() {
                             </button>
                         </div>
                     )}
+
+                    {/* encart conseil en bas de la liste */}
+                    <div className="catalogue__reflexe">
+                        <div>
+                            <strong>Le bon réflexe : demander conseil.</strong>
+                            <p>Avant tout achat de médicament, demandez conseil à votre pharmacien et lisez la notice.</p>
+                        </div>
+                        <button onClick={() => setPopupOuvert(true)}>Contacter un pharmacien ↗</button>
+                    </div>
                 </div>
             </div>
+
+            <ConseilPopup ouvert={popupOuvert} fermer={() => setPopupOuvert(false)} />
         </section>
     );
 }

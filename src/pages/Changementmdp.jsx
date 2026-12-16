@@ -2,6 +2,9 @@ import { useState } from "react";
 import { useNavigate } from "react-router";
 import { toast } from "react-toastify";
 
+import "./Connexion.css";
+import PanneauConnexion from "../components/PanneauConnexion.jsx";
+
 // setUtilisateur est reçu en props depuis App.jsx (en passant par AppRoutes)
 const ChangementMdp = ({ setUtilisateur }) => {
     const [ancien_mot_de_passe, setAncienMotDePasse] = useState("");
@@ -67,47 +70,55 @@ const ChangementMdp = ({ setUtilisateur }) => {
     };
 
     return (
-        <div className="conteneur-connexion">
-            <h2>Changement de mot de passe</h2>
-            <form onSubmit={gererSoumission}>
-                <div className="groupe-formulaire">
-                    <label>Ancien mot de passe</label>
-                    <input
-                        type="password"
-                        name="ancien_mot_de_passe"
-                        placeholder="Saisissez votre ancien mot de passe"
-                        value={ancien_mot_de_passe}
-                        onChange={(e) => setAncienMotDePasse(e.target.value)}
-                    />
-                    {erreurs.ancien_mot_de_passe && <span className="message-erreur">{erreurs.ancien_mot_de_passe}</span>}
-                </div>
-                <div className="groupe-formulaire">
-                    <label>Nouveau mot de passe</label>
-                    <input
-                        type="password"
-                        name="mot_de_passe"
-                        placeholder="Saisissez votre nouveau mot de passe"
-                        value={mot_de_passe}
-                        onChange={(e) => setMotDePasse(e.target.value)}
-                    />
-                    {erreurs.mot_de_passe && <span className="message-erreur">{erreurs.mot_de_passe}</span>}
-                </div>
+        <div className="connexion">
+            {/* panneau menthe a gauche */}
+            <PanneauConnexion />
 
-                <div className="groupe-formulaire">
-                    <label>Confirmer le mot de passe</label>
-                    <input
-                        type="password"
-                        name="confirmer_mot_de_passe"
-                        placeholder="Confirmez votre mot de passe"
-                        value={confirmer_mot_de_passe}
-                        onChange={(e) => setConfirmerMotDePasse(e.target.value)}
-                    />
-                    {erreurs.confirmer_mot_de_passe && <span className="message-erreur">{erreurs.confirmer_mot_de_passe}</span>}
-                </div>
-                <button type="submit" className="bouton-connexion">
-                    Changer le mot de passe
-                </button>
-            </form>
+            {/* formulaire a droite */}
+            <div className="conteneur-connexion">
+                <p className="connexion__surtitre">Première connexion</p>
+                <h2>Changement de mot de passe</h2>
+                <p className="connexion__intro">Choisissez un nouveau mot de passe personnel avant d'accéder au catalogue.</p>
+                <form onSubmit={gererSoumission}>
+                    <div className="groupe-formulaire">
+                        <label>Ancien mot de passe</label>
+                        <input
+                            type="password"
+                            name="ancien_mot_de_passe"
+                            placeholder="Saisissez votre ancien mot de passe"
+                            value={ancien_mot_de_passe}
+                            onChange={(e) => setAncienMotDePasse(e.target.value)}
+                        />
+                        {erreurs.ancien_mot_de_passe && <span className="message-erreur">{erreurs.ancien_mot_de_passe}</span>}
+                    </div>
+                    <div className="groupe-formulaire">
+                        <label>Nouveau mot de passe</label>
+                        <input
+                            type="password"
+                            name="mot_de_passe"
+                            placeholder="Saisissez votre nouveau mot de passe"
+                            value={mot_de_passe}
+                            onChange={(e) => setMotDePasse(e.target.value)}
+                        />
+                        {erreurs.mot_de_passe && <span className="message-erreur">{erreurs.mot_de_passe}</span>}
+                    </div>
+
+                    <div className="groupe-formulaire">
+                        <label>Confirmer le mot de passe</label>
+                        <input
+                            type="password"
+                            name="confirmer_mot_de_passe"
+                            placeholder="Confirmez votre mot de passe"
+                            value={confirmer_mot_de_passe}
+                            onChange={(e) => setConfirmerMotDePasse(e.target.value)}
+                        />
+                        {erreurs.confirmer_mot_de_passe && <span className="message-erreur">{erreurs.confirmer_mot_de_passe}</span>}
+                    </div>
+                    <button type="submit" className="bouton-connexion">
+                        Changer le mot de passe
+                    </button>
+                </form>
+            </div>
         </div>
     );
 };

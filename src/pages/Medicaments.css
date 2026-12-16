@@ -157,3 +157,120 @@
     opacity: 0.4;
     cursor: default;
 }
+
+/* ===== haut de page : fil d'ariane + bandeau ===== */
+.catalogue-page {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.catalogue__ariane {
+    display: flex;
+    gap: 8px;
+    color: var(--gris-ardoise);
+    font-size: 12px;
+}
+
+.catalogue__ariane a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.catalogue__ariane-actif {
+    color: var(--vert);
+}
+
+/* bandeau menthe + photo a droite */
+.catalogue__hero {
+    display: grid;
+    grid-template-columns: 1fr 444px;
+    min-height: 256px;
+    overflow: hidden;
+    background: var(--menthe);
+    border-radius: 24px;
+}
+
+.catalogue__hero-texte {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+    padding: 40px 48px;
+}
+
+.catalogue__surtitre {
+    color: var(--vert);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.catalogue__hero h1 {
+    font-size: 40px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+}
+
+.catalogue__hero-texte p:last-child {
+    max-width: 480px;
+    color: var(--gris-ardoise);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.catalogue__hero-photo {
+    position: relative;
+}
+
+.catalogue__hero-photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.catalogue__hero-badge {
+    position: absolute;
+    left: 20px;
+    bottom: 20px;
+    padding: 8px 14px;
+    background: var(--blanc);
+    border-radius: 10px;
+    color: var(--vert);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+/* ===== encart bleu ciel sous la liste ===== */
+.catalogue__reflexe {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-top: 32px;
+    padding: 24px 28px;
+    background: var(--bleu-ciel);
+    border-radius: 16px;
+}
+
+.catalogue__reflexe strong {
+    font-size: 16px;
+}
+
+.catalogue__reflexe p {
+    color: var(--gris-ardoise);
+    font-size: 13px;
+}
+
+.catalogue__reflexe button {
+    padding: 0;
+    background: none;
+    border: none;
+    color: var(--vert);
+    font: 600 13px var(--police);
+    white-space: nowrap;
+    cursor: pointer;
+}

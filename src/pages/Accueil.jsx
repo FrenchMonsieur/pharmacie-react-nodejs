@@ -10,9 +10,9 @@ const COULEURS_TUILES = ['#E7F0FB', '#E3F2EC', '#FDF1DD', '#EEEAF8', '#FCE9EC', 
 
 // les 3 articles de conseil du figma
 const CONSEILS = [
-    { tag: 'Rhume', titre: 'Nez bouché : 5 gestes simples pour mieux respirer', lecture: '4 min de lecture', couleur: '#E7F0FB' },
-    { tag: 'Douleur', titre: 'Paracétamol ou ibuprofène : lequel choisir ?', lecture: '6 min de lecture', couleur: '#E3F2EC' },
-    { tag: 'Allergies', titre: 'Pollens : préparer le printemps sans éternuer', lecture: '5 min de lecture', couleur: '#EEEAF8' }
+    { tag: 'Rhume', titre: 'Nez bouché : 5 gestes simples pour mieux respirer', lecture: '4 min de lecture', couleur: '#E7F0FB', image: 'conseil-rhume.jpg' },
+    { tag: 'Douleur', titre: 'Paracétamol ou ibuprofène : lequel choisir ?', lecture: '6 min de lecture', couleur: '#E3F2EC', image: 'conseil-douleur.jpg' },
+    { tag: 'Allergies', titre: 'Pollens : préparer le printemps sans éternuer', lecture: '5 min de lecture', couleur: '#EEEAF8', image: 'conseil-allergies.jpg' }
 ];
 
 function Accueil() {
@@ -162,6 +162,7 @@ function Accueil() {
                     {CONSEILS.map((conseil) => (
                         <a key={conseil.tag} href="#" className="conseil">
                             <div className="conseil__visuel" style={{ background: conseil.couleur }}>
+                                <img src={`/images/${conseil.image}`} alt="" />
                                 <span className="conseil__tag">{conseil.tag}</span>
                             </div>
                             <h3>{conseil.titre}</h3>
@@ -174,9 +175,10 @@ function Accueil() {
             {/* encart question */}
             <section className="question" id="question">
                 <div className="question__avatars">
-                    <span style={{ background: '#0F7A63' }}></span>
-                    <span style={{ background: '#13293D' }}></span>
-                    <span style={{ background: '#5B8DB8' }}></span>
+                    {/* 3 pharmaciens dessinés */}
+                    <img src="/images/pharmacien-1.jpg" alt="" />
+                    <img src="/images/pharmacien-2.jpg" alt="" />
+                    <img src="/images/pharmacien-3.jpg" alt="" />
                 </div>
                 <div className="question__texte">
                     <h3>Une question sur un traitement ?</h3>
