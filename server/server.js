@@ -329,9 +329,9 @@ app.get('/api/medicament', guard_login, guard_premiere_connexion, async (req, re
 
         if (nom) {
             const miniSearch = new MiniSearch({
-                idField: 'id_med',
-                fields: ['nom'],
-                storeFields: ['id_med', 'nom', 'image', 'dosage', 'forme', 'prix_ht', 'taux_tva', 'stock', 'categorie_nom']
+                idField: 'id_med', 
+                fields: ['nom'], // fields to index for full-text search
+                storeFields: ['id_med', 'nom', 'image', 'dosage', 'forme', 'prix_ht', 'taux_tva', 'stock', 'categorie_nom'] // fields to return with search results
             });
 
             miniSearch.addAll(resultat);
